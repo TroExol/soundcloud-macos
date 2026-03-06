@@ -8,6 +8,7 @@ public final class AudioEngine {
     @ObservationIgnored private var timeObserver: Any?
     private let playerState: AudioPlayerState
     private let api: SoundCloudAPI
+    public var nowPlayingService: NowPlayingService?
 
     public init(playerState: AudioPlayerState, api: SoundCloudAPI) {
         self.playerState = playerState
@@ -29,6 +30,7 @@ public final class AudioEngine {
             if let dur = try? await asset.load(.duration) {
                 playerState.duration = CMTimeGetSeconds(dur)
             }
+            nowPlayingService?.updateNowPlaying()
         } catch {
             playerState.state = .error(error.localizedDescription)
         }
@@ -37,11 +39,13 @@ public final class AudioEngine {
     public func play() {
         player.play()
         playerState.state = .playing
+        nowPlayingService?.updateNowPlaying()
     }
 
     public func pause() {
         player.pause()
         playerState.state = .paused
+        nowPlayingService?.updateNowPlaying()
     }
 
     public func togglePlayPause() {

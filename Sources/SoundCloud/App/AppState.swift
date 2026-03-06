@@ -18,5 +18,6 @@ final class AppState {
         playerState = AudioPlayerState()
         audioEngine = AudioEngine(playerState: playerState, api: api)
         nowPlayingService = NowPlayingService(playerState: playerState, audioEngine: audioEngine)
+        audioEngine.nowPlayingService = nowPlayingService
     }
 }
