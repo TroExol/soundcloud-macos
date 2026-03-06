@@ -19,8 +19,7 @@ struct ContentArea: View {
         case .profile(let id):
             ProfileView(appState: appState, userID: id)
         case .track(let id):
-            Text("Трек \(id)")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            TrackDetailView(appState: appState, trackID: id)
         }
     }
 }
