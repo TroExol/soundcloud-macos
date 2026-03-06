@@ -28,29 +28,9 @@ struct MainWindow: View {
 
             Divider()
 
-            PlayerBarPlaceholder(playerState: appState.playerState)
+            PlayerBar(playerState: appState.playerState, audioEngine: appState.audioEngine)
         }
         .preferredColorScheme(.dark)
         .background(Theme.background)
-    }
-}
-
-struct PlayerBarPlaceholder: View {
-    let playerState: AudioPlayerState
-
-    var body: some View {
-        HStack {
-            if let track = playerState.currentTrack {
-                Text("\(track.title)")
-                    .foregroundColor(Theme.textPrimary)
-            } else {
-                Text("Ничего не воспроизводится")
-                    .foregroundColor(Theme.textSecondary)
-            }
-            Spacer()
-        }
-        .padding()
-        .frame(height: 72)
-        .background(.ultraThinMaterial)
     }
 }
