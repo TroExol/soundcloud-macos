@@ -8,7 +8,7 @@ final class TrackDetailViewModel {
     var track: Track?
     var relatedTracks: [Track] = []
     var waveformSamples: [Float] = []
-    var isLoading = false
+    var isLoading = true
     var error: String?
 
     private let api: SoundCloudAPI

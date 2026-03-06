@@ -6,7 +6,7 @@ import SoundCloudCore
 @Observable
 final class PlaylistViewModel {
     var playlist: Playlist?
-    var isLoading = false
+    var isLoading = true
     var error: String?
 
     private let api: SoundCloudAPI

@@ -35,11 +35,6 @@ struct PlaylistView: View {
         }
         .background(Theme.background)
         .task(id: playlistID) { await viewModel.load() }
-        .onAppear {
-            if viewModel.playlist == nil && !viewModel.isLoading {
-                Task { await viewModel.load() }
-            }
-        }
     }
 
     private func playlistContent(_ playlist: Playlist) -> some View {
