@@ -11,6 +11,8 @@ final class AppState {
     let nowPlayingService: NowPlayingService
     let networkMonitor = NetworkMonitor()
     let router = Router()
+    let authService: AuthService
+    let persistenceService = PersistenceService()
 
     init() {
         let provider = ClientIDProvider()
@@ -19,5 +21,6 @@ final class AppState {
         audioEngine = AudioEngine(playerState: playerState, api: api)
         nowPlayingService = NowPlayingService(playerState: playerState, audioEngine: audioEngine)
         audioEngine.nowPlayingService = nowPlayingService
+        authService = AuthService(api: api)
     }
 }
