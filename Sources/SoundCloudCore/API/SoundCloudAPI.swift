@@ -54,6 +54,56 @@ public final class SoundCloudAPI: @unchecked Sendable {
         }
     }
 
+    public func put(_ path: String, query: [String: String] = [:]) async throws {
+        let clientID = try await clientIDProvider.getClientID()
+        var params = query
+        params["client_id"] = clientID
+        if let authToken {
+            params["oauth_token"] = authToken
+        }
+
+        guard var components = URLComponents(string: Self.baseURL + path) else {
+            throw APIError.invalidURL
+        }
+        components.queryItems = params.map { URLQueryItem(name: $0.key, value: $0.value) }
+        guard let url = components.url else { throw APIError.invalidURL }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "PUT"
+        request.setValue("Mozilla/5.0", forHTTPHeaderField: "User-Agent")
+
+        let (_, response) = try await performWithRetry(request: request)
+        guard let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) else {
+            let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            throw APIError.httpError(statusCode: code, data: nil)
+        }
+    }
+
+    public func delete(_ path: String, query: [String: String] = [:]) async throws {
+        let clientID = try await clientIDProvider.getClientID()
+        var params = query
+        params["client_id"] = clientID
+        if let authToken {
+            params["oauth_token"] = authToken
+        }
+
+        guard var components = URLComponents(string: Self.baseURL + path) else {
+            throw APIError.invalidURL
+        }
+        components.queryItems = params.map { URLQueryItem(name: $0.key, value: $0.value) }
+        guard let url = components.url else { throw APIError.invalidURL }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "DELETE"
+        request.setValue("Mozilla/5.0", forHTTPHeaderField: "User-Agent")
+
+        let (_, response) = try await performWithRetry(request: request)
+        guard let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) else {
+            let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+            throw APIError.httpError(statusCode: code, data: nil)
+        }
+    }
+
     public func get<T: Decodable>(from fullURL: String) async throws -> T {
         let clientID = try await clientIDProvider.getClientID()
         guard var components = URLComponents(string: fullURL) else {
