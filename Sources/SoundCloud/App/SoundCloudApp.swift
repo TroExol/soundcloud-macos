@@ -10,6 +10,11 @@ struct SoundCloudApp: App {
             MainWindow(appState: appState)
         }
         .defaultSize(width: 1100, height: 700)
+
+        MenuBarExtra("SoundCloud", systemImage: "music.note") {
+            MenuBarPlayer(playerState: appState.playerState, audioEngine: appState.audioEngine)
+        }
+        .menuBarExtraStyle(.window)
     }
 }
 
