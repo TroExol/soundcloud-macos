@@ -9,6 +9,7 @@ final class AppState {
     let playerState: AudioPlayerState
     let audioEngine: AudioEngine
     let nowPlayingService: NowPlayingService
+    let networkMonitor = NetworkMonitor()
     let router = Router()
 
     init() {

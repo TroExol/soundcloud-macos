@@ -23,6 +23,9 @@ struct MainWindow: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            NetworkBanner(isConnected: appState.networkMonitor.isConnected)
+                .animation(.easeInOut, value: appState.networkMonitor.isConnected)
+
             NavigationSplitView {
                 SidebarView(router: appState.router)
                     .frame(minWidth: 180)
