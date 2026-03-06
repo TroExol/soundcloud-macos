@@ -2,8 +2,8 @@ import Foundation
 
 public struct Transcoding: Codable, Hashable, Sendable {
     public let url: String
-    public let preset: String
-    public let duration: Int
+    public var preset: String?
+    public var duration: Int?
     public let format: Format
 
     public struct Format: Codable, Hashable, Sendable {
@@ -17,9 +17,12 @@ public struct Transcoding: Codable, Hashable, Sendable {
     }
 }
 
-public enum StreamProtocol: String, Codable, Sendable {
-    case hls
-    case progressive
+public struct StreamProtocol: RawRepresentable, Codable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let hls = StreamProtocol(rawValue: "hls")
+    public static let progressive = StreamProtocol(rawValue: "progressive")
 }
 
 public struct Media: Codable, Hashable, Sendable {
