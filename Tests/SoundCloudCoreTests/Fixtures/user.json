@@ -1,0 +1,13 @@
+{
+  "id": 789,
+  "username": "TestArtist",
+  "full_name": "Test Artist",
+  "description": "Electronic music producer",
+  "permalink_url": "https://soundcloud.com/testartist",
+  "avatar_url": "https://i1.sndcdn.com/avatars-000789-abcdef-large.jpg",
+  "followers_count": 500,
+  "followings_count": 100,
+  "track_count": 20,
+  "playlist_count": 5,
+  "likes_count": 200
+}

@@ -1,0 +1,16 @@
+{
+  "collection": [
+    {
+      "id": 123456,
+      "title": "Test Track",
+      "duration": 210000,
+      "user": {
+        "id": 789,
+        "username": "TestArtist"
+      },
+      "media": { "transcodings": [] }
+    }
+  ],
+  "total_results": 100,
+  "next_href": "https://api-v2.soundcloud.com/search?q=test&offset=20"
+}
