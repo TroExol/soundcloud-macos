@@ -9,8 +9,7 @@ struct ContentArea: View {
         case .home:
             HomeView(appState: appState)
         case .search:
-            Text("Поиск")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            SearchView(appState: appState)
         case .library:
             Text("Библиотека")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
