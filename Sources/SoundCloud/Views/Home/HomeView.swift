@@ -37,9 +37,9 @@ struct HomeView: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 16) {
-                    ForEach(viewModel.trendingTracks) { item in
-                        TrackCard(track: item.track) {
-                            playTrack(item.track, from: viewModel.trendingTracks.map(\.track))
+                    ForEach(viewModel.trendingTracks) { track in
+                        TrackCard(track: track) {
+                            playTrack(track, from: viewModel.trendingTracks)
                         }
                     }
                 }
@@ -53,7 +53,7 @@ struct HomeView: View {
                 .font(.title2.bold())
                 .foregroundColor(Theme.textPrimary)
 
-            ForEach(Array(viewModel.topTracks.enumerated()), id: \.element.id) { index, item in
+            ForEach(Array(viewModel.topTracks.enumerated()), id: \.element.id) { index, track in
                 HStack(spacing: 8) {
                     Text("\(index + 1)")
                         .font(.system(size: 14, weight: .bold).monospacedDigit())
@@ -61,9 +61,9 @@ struct HomeView: View {
                         .frame(width: 24, alignment: .trailing)
 
                     TrackRow(
-                        track: item.track,
-                        onPlay: { playTrack(item.track, from: viewModel.topTracks.map(\.track)) },
-                        isPlaying: appState.playerState.currentTrack?.id == item.track.id
+                        track: track,
+                        onPlay: { playTrack(track, from: viewModel.topTracks) },
+                        isPlaying: appState.playerState.currentTrack?.id == track.id
                     )
                 }
             }

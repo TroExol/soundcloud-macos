@@ -5,8 +5,8 @@ import SoundCloudCore
 @MainActor
 @Observable
 final class HomeViewModel {
-    var topTracks: [ChartTrack] = []
-    var trendingTracks: [ChartTrack] = []
+    var topTracks: [Track] = []
+    var trendingTracks: [Track] = []
     var isLoading = false
     var error: String?
 
@@ -22,8 +22,8 @@ final class HomeViewModel {
         error = nil
 
         do {
-            let topResult = try await api.getCharts(kind: .top, genre: .allMusic, limit: 20)
-            let trendingResult = try await api.getCharts(kind: .trending, genre: .allMusic, limit: 20)
+            let topResult = try await api.getFeaturedTracks(kind: .top, genre: .allMusic, limit: 20)
+            let trendingResult = try await api.getFeaturedTracks(kind: .trending, genre: .allMusic, limit: 20)
             topTracks = topResult.collection
             trendingTracks = trendingResult.collection
         } catch {

@@ -79,22 +79,22 @@ struct APITests {
             #expect(result.collection[0].title == "Found")
         }
 
-        @Test func getCharts() async throws {
+        @Test func getFeaturedTracks() async throws {
             let config = URLSessionConfiguration.ephemeral
             config.protocolClasses = [MockURLProtocol.self]
             let session = URLSession(configuration: config)
 
-            let json = #"{"collection":[{"track":{"id":1,"title":"Top"}}],"genre":"all-music","kind":"top"}"#
+            let json = #"{"collection":[{"id":1,"title":"Top"}]}"#
             MockURLProtocol.requestHandler = { request in
-                #expect(request.url!.path.contains("/charts"))
+                #expect(request.url!.path.contains("/featured_tracks"))
                 let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
                 return (response, json.data(using: .utf8)!)
             }
 
             let api = SoundCloudAPI(session: session, clientIDProvider: StaticClientIDProvider(clientID: "test"))
-            let result = try await api.getCharts(kind: .top, genre: .allMusic)
+            let result = try await api.getFeaturedTracks(kind: .top, genre: .allMusic)
             #expect(result.collection.count == 1)
-            #expect(result.collection[0].track.title == "Top")
+            #expect(result.collection[0].title == "Top")
         }
     }
 }

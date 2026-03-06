@@ -2,24 +2,23 @@ import Foundation
 
 public enum ChartKind: String, Sendable {
     case top
-    case trending = "new_and_hot"
+    case trending
+    case newAndHot = "new_and_hot"
 }
 
 public enum ChartGenre: String, Sendable {
-    case allMusic = "soundcloud:genres:all-music"
-    case allAudio = "soundcloud:genres:all-audio"
-    case electronic = "soundcloud:genres:electronic"
-    case hiphop = "soundcloud:genres:hiphoprap"
-    case pop = "soundcloud:genres:pop"
-    case rock = "soundcloud:genres:rock"
-    case ambient = "soundcloud:genres:ambient"
+    case allMusic = "all-music"
+    case allAudio = "all-audio"
+    case electronic = "electronic"
+    case hiphop = "hiphoprap"
+    case pop = "pop"
+    case rock = "rock"
+    case ambient = "ambient"
 }
 
 extension SoundCloudAPI {
-    public func getCharts(kind: ChartKind = .top, genre: ChartGenre = .allMusic, limit: Int = 20) async throws -> ChartResponse {
-        try await get("/charts", query: [
-            "kind": kind.rawValue,
-            "genre": genre.rawValue,
+    public func getFeaturedTracks(kind: ChartKind = .top, genre: ChartGenre = .allMusic, limit: Int = 20) async throws -> PaginatedResponse<Track> {
+        try await get("/featured_tracks/\(kind.rawValue)/\(genre.rawValue)", query: [
             "limit": "\(limit)"
         ])
     }
