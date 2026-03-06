@@ -15,8 +15,7 @@ struct ContentArea: View {
         case .likes:
             LikesView(appState: appState)
         case .playlist(let id):
-            Text("Плейлист \(id)")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            PlaylistView(appState: appState, playlistID: id)
         case .profile(let id):
             ProfileView(appState: appState, userID: id)
         case .track(let id):
