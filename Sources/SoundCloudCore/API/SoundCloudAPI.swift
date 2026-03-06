@@ -54,6 +54,29 @@ public final class SoundCloudAPI: @unchecked Sendable {
         }
     }
 
+    public func get<T: Decodable>(from fullURL: String) async throws -> T {
+        let clientID = try await clientIDProvider.getClientID()
+        guard var components = URLComponents(string: fullURL) else {
+            throw APIError.invalidURL
+        }
+        var queryItems = components.queryItems ?? []
+        queryItems.append(URLQueryItem(name: "client_id", value: clientID))
+        if let authToken {
+            queryItems.append(URLQueryItem(name: "oauth_token", value: authToken))
+        }
+        components.queryItems = queryItems
+        guard let url = components.url else { throw APIError.invalidURL }
+
+        var request = URLRequest(url: url)
+        request.setValue("Mozilla/5.0", forHTTPHeaderField: "User-Agent")
+
+        let (data, response) = try await performWithRetry(request: request)
+        guard let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) else {
+            throw APIError.httpError(statusCode: (response as? HTTPURLResponse)?.statusCode ?? 0, data: nil)
+        }
+        return try decoder.decode(T.self, from: data)
+    }
+
     public func getStreamURL(from transcodingURL: String) async throws -> URL {
         let clientID = try await clientIDProvider.getClientID()
         guard var components = URLComponents(string: transcodingURL) else {

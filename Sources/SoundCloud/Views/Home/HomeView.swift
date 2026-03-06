@@ -66,6 +66,17 @@ struct HomeView: View {
                         isPlaying: appState.playerState.currentTrack?.id == track.id
                     )
                 }
+                .onAppear {
+                    if track.id == viewModel.topTracks.last?.id {
+                        Task { await viewModel.loadMoreTop() }
+                    }
+                }
+            }
+
+            if viewModel.isLoadingMore {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
+                    .padding()
             }
         }
     }

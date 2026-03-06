@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import MediaPlayer
 
@@ -34,7 +35,7 @@ public final class NowPlayingService {
         if let url = track.artworkURL(size: .t500x500) {
             Task {
                 guard let image = await ImageCache.shared.image(for: url) else { return }
-                let artwork = MPMediaItemArtwork(boundsSize: image.size) { _ in image }
+                let artwork = Self.makeArtwork(image: image)
                 var current = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
                 current[MPMediaItemPropertyArtwork] = artwork
                 MPNowPlayingInfoCenter.default().nowPlayingInfo = current
@@ -99,5 +100,9 @@ public final class NowPlayingService {
             }
             return .success
         }
+    }
+
+    private nonisolated static func makeArtwork(image: NSImage) -> MPMediaItemArtwork {
+        MPMediaItemArtwork(boundsSize: image.size) { _ in image }
     }
 }

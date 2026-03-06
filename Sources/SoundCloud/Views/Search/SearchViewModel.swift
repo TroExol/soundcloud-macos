@@ -36,19 +36,21 @@ final class SearchViewModel {
     private func search() async {
         isLoading = true
         error = nil
-        do {
-            let tracksResult = try await api.searchTracks(query: query, limit: 30)
-            let usersResult = try await api.searchUsers(query: query, limit: 10)
-            let playlistsResult = try await api.searchPlaylists(query: query, limit: 10)
-            guard !Task.isCancelled else { return }
-            tracks = tracksResult.collection
-            users = usersResult.collection
-            playlists = playlistsResult.collection
-        } catch {
-            if !Task.isCancelled {
-                self.error = error.localizedDescription
-            }
+
+        async let tracksResult = api.searchTracks(query: query, limit: 30)
+        async let usersResult = api.searchUsers(query: query, limit: 10)
+        async let playlistsResult = api.searchPlaylists(query: query, limit: 10)
+
+        tracks = (try? await tracksResult)?.collection ?? []
+        users = (try? await usersResult)?.collection ?? []
+        playlists = (try? await playlistsResult)?.collection ?? []
+
+        guard !Task.isCancelled else { return }
+
+        if tracks.isEmpty && users.isEmpty && playlists.isEmpty {
+            error = "Ничего не найдено"
         }
+
         isLoading = false
     }
 }
