@@ -25,6 +25,11 @@ public struct User: Codable, Identifiable, Hashable, Sendable {
         case likesCount = "likes_count"
     }
 
+    public init(id: Int, username: String) {
+        self.id = id
+        self.username = username
+    }
+
     public func avatarURL(size: ImageSize) -> URL? {
         guard let avatarURL else { return nil }
         return URL(string: avatarURL.replacingOccurrences(of: "-large", with: "-\(size.rawValue)"))

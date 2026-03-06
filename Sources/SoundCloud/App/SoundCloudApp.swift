@@ -107,5 +107,14 @@ struct MainWindow: View {
             appState.audioEngine.seek(to: fraction)
             return .handled
         }
+        .task {
+            await appState.restoreState()
+        }
+        .onChange(of: appState.playerState.currentTrack?.id) { appState.scheduleSave() }
+        .onChange(of: appState.playerState.volume) { appState.scheduleSave() }
+        .onChange(of: appState.playerState.shuffleEnabled) { appState.scheduleSave() }
+        .onChange(of: appState.playerState.repeatMode) { appState.scheduleSave() }
+        .onChange(of: appState.playerState.queue.count) { appState.scheduleSave() }
+        .onDisappear { appState.saveState() }
     }
 }

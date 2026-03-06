@@ -29,6 +29,14 @@ public struct Track: Codable, Identifiable, Hashable, Sendable {
         case createdAt = "created_at"
     }
 
+    public init(id: Int, title: String, duration: Int? = nil, artworkUrl: String? = nil, user: User? = nil) {
+        self.id = id
+        self.title = title
+        self.duration = duration
+        self.artworkUrl = artworkUrl
+        self.user = user
+    }
+
     public var transcodings: [Transcoding] {
         media?.transcodings ?? []
     }
