@@ -7,8 +7,7 @@ struct ContentArea: View {
     var body: some View {
         switch destination {
         case .home:
-            Text("Главная")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            HomeView(appState: appState)
         case .search:
             Text("Поиск")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
