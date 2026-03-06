@@ -20,8 +20,7 @@ struct ContentArea: View {
             Text("Плейлист \(id)")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .profile(let id):
-            Text("Профиль \(id)")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            ProfileView(appState: appState, userID: id)
         case .track(let id):
             Text("Трек \(id)")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
