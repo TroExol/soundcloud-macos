@@ -33,8 +33,11 @@ struct LibraryView: View {
                             TrackRow(
                                 track: track,
                                 onPlay: {
-                                    appState.playerState.play(track: track)
-                                    Task { await appState.audioEngine.loadAndPlay(track: track) }
+                                    Task {
+                                        let fullTrack = (try? await appState.api.getTrack(id: track.id)) ?? track
+                                        appState.playerState.play(track: fullTrack)
+                                        await appState.audioEngine.loadAndPlay(track: fullTrack)
+                                    }
                                 },
                                 isPlaying: appState.playerState.currentTrack?.id == track.id
                             )

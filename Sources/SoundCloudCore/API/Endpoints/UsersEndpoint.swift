@@ -6,7 +6,7 @@ extension SoundCloudAPI {
     }
 
     public func getUserTracks(id: Int, limit: Int = 20, offset: Int = 0) async throws -> PaginatedResponse<Track> {
-        try await get("/users/\(id)/tracks", query: ["limit": "\(limit)", "offset": "\(offset)"])
+        try await get("/users/\(id)/toptracks", query: ["limit": "\(limit)", "offset": "\(offset)"])
     }
 
     public func getUserLikes(id: Int, limit: Int = 20, offset: Int = 0) async throws -> PaginatedResponse<Track> {

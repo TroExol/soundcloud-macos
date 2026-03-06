@@ -51,6 +51,7 @@ public final class AudioPlayerState {
         currentTrack = track
         state = .loading
         currentTime = 0
+        history.removeAll { $0.id == track.id }
         history.append(track)
     }
 
@@ -62,6 +63,7 @@ public final class AudioPlayerState {
         currentTrack = tracks[safeIndex]
         state = .loading
         currentTime = 0
+        history.append(tracks[safeIndex])
     }
 
     public func addToQueue(_ track: Track) {
@@ -90,11 +92,15 @@ public final class AudioPlayerState {
             currentTrack = queue[nextIndex]
             state = .loading
             currentTime = 0
+            history.removeAll { $0.id == queue[nextIndex].id }
+            history.append(queue[nextIndex])
         } else if repeatMode == .queue {
             currentIndex = 0
             currentTrack = queue[0]
             state = .loading
             currentTime = 0
+            history.removeAll { $0.id == queue[0].id }
+            history.append(queue[0])
         }
     }
 

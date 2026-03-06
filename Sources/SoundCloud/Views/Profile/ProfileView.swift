@@ -21,10 +21,13 @@ struct ProfileView: View {
                     profileHeader(user)
 
                     Picker("", selection: $viewModel.selectedTab) {
-                        ForEach(ProfileTab.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                        ForEach(ProfileTab.allCases, id: \.self) { tab in
+                            Text(tab.rawValue).tag(tab)
+                        }
                     }
                     .pickerStyle(.segmented)
-                    .padding(16)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 12)
 
                     switch viewModel.selectedTab {
                     case .tracks:
@@ -88,4 +91,5 @@ struct ProfileView: View {
                 .foregroundColor(Theme.textSecondary)
         }
     }
+
 }

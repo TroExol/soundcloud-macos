@@ -23,10 +23,12 @@ final class ProfileViewModel {
         isLoading = true
         do {
             user = try await api.getUser(id: userID)
-            let tracksResult = try await api.getUserTracks(id: userID, limit: 30)
-            let playlistsResult = try await api.getUserPlaylists(id: userID, limit: 10)
-            tracks = tracksResult.collection
-            playlists = playlistsResult.collection
+        } catch {}
+        do {
+            tracks = try await api.getUserTracks(id: userID, limit: 30).collection
+        } catch {}
+        do {
+            playlists = try await api.getUserPlaylists(id: userID, limit: 10).collection
         } catch {}
         isLoading = false
     }
