@@ -27,6 +27,17 @@ import Foundation
     #expect(user.trackCount == 20)
 }
 
+@Test func decodePlaylist() throws {
+    let url = Bundle.module.url(forResource: "playlist", withExtension: "json", subdirectory: "Fixtures")!
+    let data = try Data(contentsOf: url)
+    let playlist = try JSONDecoder.soundcloud.decode(Playlist.self, from: data)
+    #expect(playlist.id == 555)
+    #expect(playlist.title == "Test Playlist")
+    #expect(playlist.trackCount == 3)
+    #expect(playlist.tracks?.count == 3)
+    #expect(playlist.user?.username == "TestArtist")
+}
+
 @Test func decodeSearchResult() throws {
     let url = Bundle.module.url(forResource: "search_result", withExtension: "json", subdirectory: "Fixtures")!
     let data = try Data(contentsOf: url)

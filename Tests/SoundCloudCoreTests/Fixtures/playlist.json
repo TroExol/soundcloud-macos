@@ -1,0 +1,41 @@
+{
+  "id": 555,
+  "title": "Test Playlist",
+  "description": "A test playlist",
+  "duration": 630000,
+  "permalink_url": "https://soundcloud.com/artist/test-playlist",
+  "artwork_url": "https://i1.sndcdn.com/artworks-000555-abcdef-large.jpg",
+  "track_count": 3,
+  "likes_count": 25,
+  "user": {
+    "id": 789,
+    "username": "TestArtist",
+    "permalink_url": "https://soundcloud.com/testartist",
+    "avatar_url": "https://i1.sndcdn.com/avatars-000789-abcdef-large.jpg",
+    "followers_count": 500,
+    "track_count": 20
+  },
+  "tracks": [
+    {
+      "id": 1,
+      "title": "Track One",
+      "duration": 210000,
+      "artwork_url": "https://i1.sndcdn.com/artworks-000001-large.jpg",
+      "user": {"id": 789, "username": "TestArtist"}
+    },
+    {
+      "id": 2,
+      "title": "Track Two",
+      "duration": 180000,
+      "artwork_url": "https://i1.sndcdn.com/artworks-000002-large.jpg",
+      "user": {"id": 789, "username": "TestArtist"}
+    },
+    {
+      "id": 3,
+      "title": "Track Three",
+      "duration": 240000,
+      "artwork_url": "https://i1.sndcdn.com/artworks-000003-large.jpg",
+      "user": {"id": 789, "username": "TestArtist"}
+    }
+  ]
+}
