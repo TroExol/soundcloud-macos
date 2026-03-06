@@ -8,6 +8,7 @@ final class AppState {
     let api: SoundCloudAPI
     let playerState: AudioPlayerState
     let audioEngine: AudioEngine
+    let nowPlayingService: NowPlayingService
     let router = Router()
 
     init() {
@@ -15,5 +16,6 @@ final class AppState {
         api = SoundCloudAPI(clientIDProvider: provider)
         playerState = AudioPlayerState()
         audioEngine = AudioEngine(playerState: playerState, api: api)
+        nowPlayingService = NowPlayingService(playerState: playerState, audioEngine: audioEngine)
     }
 }
