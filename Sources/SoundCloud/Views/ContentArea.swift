@@ -11,11 +11,9 @@ struct ContentArea: View {
         case .search:
             SearchView(appState: appState)
         case .library:
-            Text("Библиотека")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            LibraryView(appState: appState)
         case .likes:
-            Text("Лайки")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            LikesView(appState: appState)
         case .playlist(let id):
             Text("Плейлист \(id)")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
